@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINE Platform Cheat Sheet / LINE 平台速查表</title>
+<style>
+  :root {
+    --turquoise: #26A7B0;
+    --copper: #CAC3D2;
+    --black: #0A1A22;
+    --purple: #8C9FCB;
+    --green: #8CC897;
+    --orange: #F6AD90;
+    --bg: #FAFAF8;
+    --card: #FFFFFF;
+    --border: #E5E5E0;
+    --muted: #6B7A82;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Lato', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--black);
+    line-height: 1.6;
+    padding: 32px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  header {
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+  }
+  h1 {
+    font-family: 'DM Serif Display', 'Noto Serif TC', Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-family: 'DM Serif Display', 'Noto Serif TC', Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 4px;
+    color: var(--black);
+  }
+  .section-sub {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+  }
+  .hierarchy {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .layer {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--border);
+    align-items: start;
+  }
+  .layer:last-child { border-bottom: none; }
+  .layer-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: white;
+    text-align: center;
+    height: fit-content;
+  }
+  .l1 { background: var(--muted); }
+  .l2 { background: var(--purple); }
+  .l3 { background: var(--turquoise); }
+  .l4 { background: var(--orange); }
+  .layer-content h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .layer-content .cn { color: var(--black); }
+  .layer-content .en { color: var(--muted); font-size: 13px; font-weight: 400; }
+  .layer-desc { font-size: 14px; color: var(--black); margin-top: 6px; }
+  .examples {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'SF Mono', Consolas, monospace;
+  }
+  .console-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  @media (max-width: 640px) {
+    .console-grid { grid-template-columns: 1fr; }
+  }
+  .console-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--turquoise);
+    padding: 18px;
+    border-radius: 2px;
+  }
+  .console-card.ops {
+    border-left-color: var(--orange);
+  }
+  .console-card h4 {
+    font-size: 14px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .console-card .url {
+    font-family: 'SF Mono', Consolas, monospace;
+    font-size: 12px;
+    color: var(--turquoise);
+    margin-bottom: 12px;
+    word-break: break-all;
+  }
+  .console-card.ops .url { color: var(--orange); }
+  .console-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .console-card li {
+    padding: 4px 0;
+    font-size: 13px;
+    padding-left: 16px;
+    position: relative;
+  }
+  .console-card li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    color: var(--turquoise);
+    font-weight: bold;
+  }
+  .console-card.ops li::before { color: var(--orange); }
+  .token-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .token-table th,
+  .token-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .token-table th {
+    background: var(--bg);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+  .token-table code {
+    font-family: 'SF Mono', Consolas, monospace;
+    font-size: 12px;
+    background: var(--bg);
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--black);
+  }
+  .tab-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--turquoise);
+    color: white;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .mnemonic {
+    background: linear-gradient(135deg, var(--black) 0%, #1a2a32 100%);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin-top: 12px;
+    font-family: 'DM Serif Display', 'Noto Serif TC', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+  .mnemonic .highlight { color: var(--turquoise); }
+  .mnemonic .highlight-o { color: var(--orange); }
+  .workflow-steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+  }
+  .workflow-steps li {
+    counter-increment: step;
+    padding: 14px 0 14px 48px;
+    position: relative;
+    border-bottom: 1px dashed var(--border);
+    font-size: 14px;
+  }
+  .workflow-steps li:last-child { border-bottom: none; }
+  .workflow-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--turquoise);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .workflow-steps .location {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-family: 'SF Mono', Consolas, monospace;
+  }
+  .diagram-wrap {
+    text-align: center;
+    padding: 20px 0;
+    overflow-x: auto;
+  }
+  footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  .tag-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+    font-family: 'SF Mono', Consolas, monospace;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LINE Platform Cheat Sheet</h1>
+  <div class="subtitle">LINE 平台架構速查表 · Where to find tokens, APIs, and settings</div>
+</header>
+
+<!-- SECTION 1: Four-layer hierarchy -->
+<section>
+  <h2>四層心智模型 / Four-Layer Mental Model</h2>
+  <div class="section-sub">Platform → Organization → Product → Settings</div>
+
+  <div class="hierarchy">
+
+    <div class="layer">
+      <span class="layer-tag l1">L1</span>
+      <div class="layer-content">
+        <h3><span class="cn">平台</span> <span class="en">/ Platform</span></h3>
+        <div class="layer-desc">LY Corporation 本身。你管不到，跳過。 / The platform itself. Out of your scope.</div>
+        <div class="examples">LY Corporation</div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <span class="layer-tag l2">L2</span>
+      <div class="layer-content">
+        <h3><span class="cn">Provider 組織層</span> <span class="en">/ Organization</span></h3>
+        <div class="layer-desc">「公司資料夾」。一人可擁有多個 Provider,彼此完全隔離。底下管三件事:Channels / Roles / Settings。 / Think of it as a company folder. One person can own multiple Providers; they are fully isolated. Manages Channels, Roles, and Settings.</div>
+        <div class="tag-row">
+          <span class="tag">敘構顧問</span>
+          <span class="tag">GSM GPS</span>
+          <span class="tag">智慧小幫手</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <span class="layer-tag l3">L3</span>
+      <div class="layer-content">
+        <h3><span class="cn">Channel 產品層</span> <span class="en">/ Product</span></h3>
+        <div class="layer-desc">「你要蓋的那個東西」。每個 Provider 下可開多個 Channel。 / The actual product you're building. Multiple Channels allowed per Provider.</div>
+        <div class="tag-row">
+          <span class="tag">Messaging API · bot / webhook</span>
+          <span class="tag">LINE Login · 網站登入</span>
+          <span class="tag">LIFF · webview app</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <span class="layer-tag l4">L4</span>
+      <div class="layer-content">
+        <h3><span class="cn">Credentials &amp; Settings 設定層</span> <span class="en">/ Tokens &amp; Config</span></h3>
+        <div class="layer-desc">你真正要找的 token 都住在 Channel 內部分頁裡。 / All your tokens live inside the Channel's tabs.</div>
+        <div class="examples">Channel secret · Channel access token · Webhook URL · LIFF ID</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 2: Two Consoles -->
+<section>
+  <h2>兩個 Console 是分開的 / Two Separate Consoles</h2>
+  <div class="section-sub">Every time you get lost — this is why</div>
+
+  <div class="console-grid">
+    <div class="console-card">
+      <h4>LINE Developers <span style="color: var(--muted); font-weight: 400;">/ 技術端</span></h4>
+      <div class="url">developers.line.biz</div>
+      <ul>
+        <li>Tokens &amp; Channel secret</li>
+        <li>Webhook URL 設定</li>
+        <li>API 權限與 IP allowlist</li>
+        <li>Roles(誰能編輯 Channel)</li>
+      </ul>
+    </div>
+
+    <div class="console-card ops">
+      <h4>Official Account Manager <span style="color: var(--muted); font-weight: 400;">/ 營運端</span></h4>
+      <div class="url">manager.line.biz</div>
+      <ul>
+        <li>自動回覆 / Auto-reply</li>
+        <li>歡迎訊息 / Greeting</li>
+        <li>圖文選單 / Rich menu</li>
+        <li>群發訊息 &amp; 受眾分析</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top: 20px; padding: 16px; background: var(--bg); border-radius: 4px; font-size: 13px;">
+    <strong>同一個 Messaging API Channel</strong>,在 Developers Console 建立 → Official Account Manager 會自動長出對應的 OA。
+    <br>
+    <em style="color: var(--muted);">Same Channel, two views: technical config in Developers Console; operational behavior in OA Manager.</em>
+  </div>
+</section>
+
+<!-- SECTION 3: Token locations -->
+<section>
+  <h2>Token 位置一次記住 / Where Every Token Lives</h2>
+  <div class="section-sub">Inside a Messaging API Channel — tabs from left to right</div>
+
+  <table class="token-table">
+    <thead>
+      <tr>
+        <th>Tab 分頁</th>
+        <th>你會找到 / What's Inside</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tab-pill">Basic settings</span></td>
+        <td>Channel ID · <code>Channel secret</code>(webhook 簽章驗證)</td>
+      </tr>
+      <tr>
+        <td><span class="tab-pill">Messaging API</span></td>
+        <td><code>Channel access token</code>(push/reply API)· Webhook URL 設定<br><em style="color: var(--muted); font-size: 11px;">要按 Issue 才會生成,滑到頁面下方</em></td>
+      </tr>
+      <tr>
+        <td><span class="tab-pill">LIFF</span></td>
+        <td>LIFF ID · endpoint URL</td>
+      </tr>
+      <tr>
+        <td><span class="tab-pill">Security</span></td>
+        <td>IP allowlist</td>
+      </tr>
+      <tr>
+        <td><span class="tab-pill">Roles</span></td>
+        <td>誰能編輯這個 Channel</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemonic">
+    口訣 / Mnemonic<br>
+    <span class="highlight">Secret 在 Basic</span> · <span class="highlight">Token 在 Messaging API</span> · <span class="highlight-o">Bot 行為在 Manager</span>
+  </div>
+</section>
+
+<!-- SECTION 4: Visual map SVG -->
+<section>
+  <h2>視覺架構圖 / Visual Map</h2>
+  <div class="section-sub">Hierarchy &amp; console split at a glance</div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 880 540" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto;">
+
+      <!-- L1 Platform -->
+      <rect x="20" y="20" width="840" height="50" rx="4" fill="#6B7A82" opacity="0.15" stroke="#6B7A82" stroke-width="1"/>
+      <text x="40" y="48" font-family="Lato, sans-serif" font-size="13" font-weight="700" fill="#6B7A82" letter-spacing="1">L1 · PLATFORM</text>
+      <text x="440" y="48" font-family="Lato, sans-serif" font-size="14" fill="#0A1A22" text-anchor="middle">LY Corporation</text>
+
+      <!-- L2 Providers -->
+      <rect x="20" y="90" width="840" height="110" rx="4" fill="#8C9FCB" opacity="0.08" stroke="#8C9FCB" stroke-width="1"/>
+      <text x="40" y="118" font-family="Lato, sans-serif" font-size="13" font-weight="700" fill="#8C9FCB" letter-spacing="1">L2 · PROVIDER (組織 / Organization)</text>
+
+      <rect x="60" y="135" width="220" height="50" rx="3" fill="white" stroke="#8C9FCB" stroke-width="1.5"/>
+      <text x="170" y="162" font-family="Lato, Noto Sans TC, sans-serif" font-size="14" fill="#0A1A22" text-anchor="middle" font-weight="600">敘構顧問</text>
+      <text x="170" y="178" font-family="Lato, sans-serif" font-size="10" fill="#6B7A82" text-anchor="middle">Provider A</text>
+
+      <rect x="330" y="135" width="220" height="50" rx="3" fill="white" stroke="#8C9FCB" stroke-width="1.5"/>
+      <text x="440" y="162" font-family="Lato, Noto Sans TC, sans-serif" font-size="14" fill="#0A1A22" text-anchor="middle" font-weight="600">GSM GPS</text>
+      <text x="440" y="178" font-family="Lato, sans-serif" font-size="10" fill="#6B7A82" text-anchor="middle">Provider B</text>
+
+      <rect x="600" y="135" width="220" height="50" rx="3" fill="white" stroke="#8C9FCB" stroke-width="1.5"/>
+      <text x="710" y="162" font-family="Lato, Noto Sans TC, sans-serif" font-size="14" fill="#0A1A22" text-anchor="middle" font-weight="600">智慧小幫手</text>
+      <text x="710" y="178" font-family="Lato, sans-serif" font-size="10" fill="#6B7A82" text-anchor="middle">Provider C</text>
+
+      <!-- Connection line from provider to channels -->
+      <line x1="440" y1="185" x2="440" y2="220" stroke="#26A7B0" stroke-width="1" stroke-dasharray="3,3"/>
+
+      <!-- L3 Channels -->
+      <rect x="20" y="220" width="840" height="120" rx="4" fill="#26A7B0" opacity="0.08" stroke="#26A7B0" stroke-width="1"/>
+      <text x="40" y="248" font-family="Lato, sans-serif" font-size="13" font-weight="700" fill="#26A7B0" letter-spacing="1">L3 · CHANNEL (產品 / Product)</text>
+
+      <rect x="60" y="265" width="240" height="60" rx="3" fill="white" stroke="#26A7B0" stroke-width="1.5"/>
+      <text x="180" y="290" font-family="Lato, sans-serif" font-size="13" fill="#0A1A22" text-anchor="middle" font-weight="700">Messaging API</text>
+      <text x="180" y="310" font-family="Lato, Noto Sans TC, sans-serif" font-size="11" fill="#6B7A82" text-anchor="middle">bot · webhook · push</text>
+
+      <rect x="320" y="265" width="240" height="60" rx="3" fill="white" stroke="#26A7B0" stroke-width="1.5"/>
+      <text x="440" y="290" font-family="Lato, sans-serif" font-size="13" fill="#0A1A22" text-anchor="middle" font-weight="700">LINE Login</text>
+      <text x="440" y="310" font-family="Lato, Noto Sans TC, sans-serif" font-size="11" fill="#6B7A82" text-anchor="middle">用 LINE 登入網站 / web login</text>
+
+      <rect x="580" y="265" width="240" height="60" rx="3" fill="white" stroke="#26A7B0" stroke-width="1.5"/>
+      <text x="700" y="290" font-family="Lato, sans-serif" font-size="13" fill="#0A1A22" text-anchor="middle" font-weight="700">LIFF</text>
+      <text x="700" y="310" font-family="Lato, Noto Sans TC, sans-serif" font-size="11" fill="#6B7A82" text-anchor="middle">webview app</text>
+
+      <!-- Connection to L4 -->
+      <line x1="180" y1="325" x2="180" y2="360" stroke="#F6AD90" stroke-width="1" stroke-dasharray="3,3"/>
+
+      <!-- L4 Credentials -->
+      <rect x="20" y="360" width="840" height="160" rx="4" fill="#F6AD90" opacity="0.1" stroke="#F6AD90" stroke-width="1"/>
+      <text x="40" y="388" font-family="Lato, sans-serif" font-size="13" font-weight="700" fill="#C47854" letter-spacing="1">L4 · CREDENTIALS &amp; SETTINGS (每個 Channel 的分頁 / Tabs within a Channel)</text>
+
+      <!-- Tab pills -->
+      <g>
+        <rect x="60" y="410" width="150" height="30" rx="3" fill="white" stroke="#F6AD90" stroke-width="1.5"/>
+        <text x="135" y="430" font-family="Lato, sans-serif" font-size="11" fill="#0A1A22" text-anchor="middle" font-weight="700">Basic settings</text>
+        <text x="135" y="458" font-family="Lato, Noto Sans TC, sans-serif" font-size="10" fill="#6B7A82" text-anchor="middle">Channel secret</text>
+        <text x="135" y="472" font-family="Lato, sans-serif" font-size="10" fill="#6B7A82" text-anchor="middle">Channel ID</text>
+      </g>
+
+      <g>
+        <rect x="230" y="410" width="150" height="30" rx="3" fill="white" stroke="#F6AD90" stroke-width="1.5"/>
+        <text x="305" y="430" font-family="Lato, sans-serif" font-size="11" fill="#0A1A22" text-anchor="middle" font-weight="700">Messaging API</text>
+        <text x="305" y="458" font-family="Lato, Noto Sans TC, sans-serif" font-size="10" fill="#6B7A82" text-anchor="middle">Access token</text>
+        <text x="305" y="472" font-family="Lato, sans-serif" font-size="10" fill="#6B7A82" text-anchor="middle">Webhook URL</text>
+      </g>
+
+      <g>
+        <rect x="400" y="410" width="100" height="30" rx="3" fill="white" stroke="#F6AD90" stroke-width="1.5"/>
+        <text x="450" y="430" font-family="Lato, sans-serif" font-size="11" fill="#0A1A22" text-anchor="middle" font-weight="700">LIFF</text>
+        <text x="450" y="458" font-family="Lato, sans-serif" font-size="10" fill="#6B7A82" text-anchor="middle">LIFF ID</text>
+        <text x="450" y="472" font-family="Lato, sans-serif" font-size="10" fill="#6B7A82" text-anchor="middle">endpoint</text>
+      </g>
+
+      <g>
+        <rect x="520" y="410" width="100" height="30" rx="3" fill="white" stroke="#F6AD90" stroke-width="1.5"/>
+        <text x="570" y="430" font-family="Lato, sans-serif" font-size="11" fill="#0A1A22" text-anchor="middle" font-weight="700">Security</text>
+        <text x="570" y="458" font-family="Lato, sans-serif" font-size="10" fill="#6B7A82" text-anchor="middle">IP allowlist</text>
+      </g>
+
+      <g>
+        <rect x="640" y="410" width="100" height="30" rx="3" fill="white" stroke="#F6AD90" stroke-width="1.5"/>
+        <text x="690" y="430" font-family="Lato, sans-serif" font-size="11" fill="#0A1A22" text-anchor="middle" font-weight="700">Roles</text>
+        <text x="690" y="458" font-family="Lato, Noto Sans TC, sans-serif" font-size="10" fill="#6B7A82" text-anchor="middle">誰能編輯</text>
+      </g>
+
+      <!-- OA Manager side callout -->
+      <rect x="60" y="490" width="760" height="24" rx="2" fill="#0A1A22"/>
+      <text x="80" y="506" font-family="Lato, Noto Sans TC, sans-serif" font-size="11" fill="white" font-weight="700">⚠ 營運設定(auto-reply / greeting / rich menu)在另一個地方 →</text>
+      <text x="460" y="506" font-family="SF Mono, Consolas, monospace" font-size="11" fill="#F6AD90" font-weight="700">manager.line.biz</text>
+
+    </svg>
+  </div>
+</section>
+
+<!-- SECTION 5: Workflow applied to Rockie's case -->
+<section>
+  <h2>套回 GPS Micro-Learning Bot / Applied Workflow</h2>
+  <div class="section-sub">Your actual setup flow for @918rtiju</div>
+
+  <ol class="workflow-steps">
+    <li>
+      進入 LINE Developers Console,點進 Provider「智慧小幫手」,選擇對應的 Messaging API Channel。
+      <div class="location">developers.line.biz → Provider → Channel</div>
+    </li>
+    <li>
+      切到 <strong>Messaging API</strong> 分頁,滑到頁面下方按 Issue,取得 Channel access token,貼到 n8n 的 <code>line-messaging</code> credential。
+      <div class="location">Tab: Messaging API · field: Channel access token (long-lived)</div>
+    </li>
+    <li>
+      在同一個分頁設定 Webhook URL,指向 n8n webhook endpoint,開啟 Use webhook 切換。
+      <div class="location">Tab: Messaging API · field: Webhook URL</div>
+    </li>
+    <li>
+      切到 <strong>Basic settings</strong> 分頁,複製 Channel secret,用於 webhook 簽章驗證。
+      <div class="location">Tab: Basic settings · field: Channel secret</div>
+    </li>
+    <li>
+      切換到另一個 Console:<code>manager.line.biz</code>,關掉 Auto-reply 與 Greeting message(避免吃掉 replyToken)。
+      <div class="location">manager.line.biz → Settings → Response settings</div>
+    </li>
+  </ol>
+</section>
+
+<footer>
+  GPS · AI &amp; DX · Rockie Lin · Reference sheet, not official LINE documentation
+</footer>
+
+</body>
+</html>
